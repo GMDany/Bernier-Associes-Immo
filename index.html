@@ -1,0 +1,1370 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bernier & Associés — Agence Immobilière</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ── NAV ── -->
+    <nav id="navbar">
+      <a href="#" class="nav-logo">Bernier &amp; Associés<sup>immo</sup></a>
+      <ul class="nav-links">
+        <li><a href="#listings">Annonces</a></li>
+        <li><a href="#map-section">Carte</a></li>
+        <li><a href="#expertise">L'agence</a></li>
+        <li><a href="#agents">Nos experts</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="tel:+33142001234" class="nav-phone">📞 01 42 00 12 34</a>
+        <a href="#estimateur" class="nav-btn">Estimer mon bien</a>
+      </div>
+    </nav>
+
+    <!-- ── HERO ── -->
+    <div id="hero">
+      <div class="hero-left">
+        <div class="hero-left-bg"></div>
+        <div class="hero-left-pattern"></div>
+        <div class="hero-tag"><span></span> Agence conseil depuis 1994</div>
+        <h1 class="hero-title">
+          Trouvez<br />
+          <em>l'adresse</em><br />
+          <strong>qui vous ressemble</strong>
+        </h1>
+        <p class="hero-sub">
+          Un accompagnement sur mesure pour chaque projet — achat, vente,
+          location ou estimation. Votre patrimoine entre les meilleures mains.
+        </p>
+        <div class="hero-stats">
+          <div class="hstat">
+            <div class="hstat-n">1 200+</div>
+            <div class="hstat-l">Biens vendus</div>
+          </div>
+          <div class="hstat">
+            <div class="hstat-n">30 ans</div>
+            <div class="hstat-l">D'expérience</div>
+          </div>
+          <div class="hstat">
+            <div class="hstat-n">98%</div>
+            <div class="hstat-l">Satisfaits</div>
+          </div>
+        </div>
+        <div class="hero-scroll-cue">
+          <span class="scroll-line"></span> Découvrir nos biens
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-price-badge">
+          <div class="hpb-label">✦ Bien du moment</div>
+          <div class="hpb-price">1 240 000 €</div>
+          <div class="hpb-addr"><span>📍</span> Neuilly-sur-Seine, 92</div>
+          <div class="hpb-chips">
+            <span class="hpb-chip">5 pièces</span>
+            <span class="hpb-chip">148 m²</span>
+            <span class="hpb-chip">Terrasse</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SEARCH ENGINE ── -->
+    <div id="search-engine">
+      <div class="search-inner">
+        <div class="search-tabs">
+          <button class="stab active" onclick="switchTab(this, 'Acheter')">
+            Acheter
+          </button>
+          <button class="stab" onclick="switchTab(this, 'Louer')">Louer</button>
+          <button class="stab" onclick="switchTab(this, 'Estimer')">
+            Estimer
+          </button>
+        </div>
+        <div class="search-fields">
+          <div class="sfield">
+            <span class="sfield-icon">📍</span>
+            <div class="sfield-content">
+              <label class="sfield-label">Localisation</label>
+              <input
+                type="text"
+                placeholder="Ville, quartier, code postal…"
+                id="locInput"
+              />
+            </div>
+          </div>
+          <div class="sfield">
+            <span class="sfield-icon">🏠</span>
+            <div class="sfield-content">
+              <label class="sfield-label">Type de bien</label>
+              <select id="typeSelect" onchange="this.classList.add('filled')">
+                <option value="">Appartement, Maison…</option>
+                <option>Appartement</option>
+                <option>Maison</option>
+                <option>Studio</option>
+                <option>Loft</option>
+                <option>Terrain</option>
+                <option>Local commercial</option>
+              </select>
+            </div>
+          </div>
+          <div class="sfield">
+            <span class="sfield-icon">💰</span>
+            <div class="sfield-content">
+              <label class="sfield-label">Budget max</label>
+              <select id="budgetSelect" onchange="this.classList.add('filled')">
+                <option value="">Sans limite</option>
+                <option>200 000 €</option>
+                <option>400 000 €</option>
+                <option>600 000 €</option>
+                <option>800 000 €</option>
+                <option>1 000 000 €</option>
+                <option>1 500 000 €</option>
+                <option>+ de 2 000 000 €</option>
+              </select>
+            </div>
+          </div>
+          <div class="sfield">
+            <span class="sfield-icon">📐</span>
+            <div class="sfield-content">
+              <label class="sfield-label">Surface min</label>
+              <select id="surfSelect" onchange="this.classList.add('filled')">
+                <option value="">Toutes surfaces</option>
+                <option>20 m²</option>
+                <option>40 m²</option>
+                <option>60 m²</option>
+                <option>80 m²</option>
+                <option>100 m²</option>
+                <option>150 m²</option>
+                <option>200 m²+</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <button class="search-btn" onclick="handleSearch()">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>
+          Rechercher
+        </button>
+      </div>
+    </div>
+
+    <!-- ── LISTINGS ── -->
+    <section id="listings">
+      <div class="wrap">
+        <div class="s-head reveal">
+          <div>
+            <div class="s-label">Catalogue</div>
+            <h2 class="s-title">Nos biens <em>en vedette</em></h2>
+            <p class="s-sub">
+              Sélection de propriétés vente et location dans les meilleurs
+              secteurs.
+            </p>
+          </div>
+          <div class="s-head-r">
+            <div class="view-toggle">
+              <button
+                class="vt-btn on"
+                onclick="setView('grid', this)"
+                title="Grille"
+              >
+                ⊞
+              </button>
+              <button
+                class="vt-btn"
+                onclick="setView('list', this)"
+                title="Liste"
+              >
+                ☰
+              </button>
+            </div>
+            <select class="sort-select" onchange="showToast('Tri appliqué')">
+              <option>Trier : Les plus récents</option>
+              <option>Prix croissant</option>
+              <option>Prix décroissant</option>
+              <option>Surface croissante</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filters-bar reveal d1">
+          <button class="filter-chip on" onclick="toggleFilter(this)">
+            Tous
+          </button>
+          <button class="filter-chip" onclick="toggleFilter(this)">
+            Vente
+          </button>
+          <button class="filter-chip" onclick="toggleFilter(this)">
+            Location
+          </button>
+          <div class="filter-sep"></div>
+          <button class="filter-chip" onclick="toggleFilter(this)">
+            Appartement
+          </button>
+          <button class="filter-chip" onclick="toggleFilter(this)">
+            Maison
+          </button>
+          <button class="filter-chip" onclick="toggleFilter(this)">Loft</button>
+          <button class="filter-chip" onclick="toggleFilter(this)">
+            Terrain
+          </button>
+          <div class="filter-sep"></div>
+          <button class="filter-chip" onclick="toggleFilter(this)">
+            Exclusivité
+          </button>
+          <button class="filter-chip" onclick="toggleFilter(this)">
+            Coup de cœur ♥
+          </button>
+        </div>
+
+        <div class="props-grid" id="propsGrid">
+          <!-- CARD 1 -->
+          <div class="prop-card reveal" onclick="openPropModal(this)">
+            <div class="prop-img-wrap">
+              <img
+                class="prop-img"
+                src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=700&q=80"
+                alt="Neuilly"
+              />
+              <span class="prop-type-badge badge-vente">Vente</span>
+              <button class="prop-fav" onclick="toggleFav(event, this)">
+                ♡
+              </button>
+              <div class="prop-gallery-dots">
+                <div class="gdot active"></div>
+                <div class="gdot"></div>
+                <div class="gdot"></div>
+              </div>
+            </div>
+            <div class="prop-body">
+              <div>
+                <div class="prop-price">
+                  1 240 000 € <span class="prop-price-sub"></span>
+                </div>
+                <div class="prop-title">
+                  Appartement haussmannien d'exception
+                </div>
+                <div class="prop-addr">
+                  <span class="prop-addr-icon">📍</span> Neuilly-sur-Seine — Bd
+                  du Général Leclerc
+                </div>
+              </div>
+              <div class="prop-specs">
+                <span class="spec"
+                  ><span class="spec-icon">🛏</span> 4 chambres</span
+                >
+                <span class="spec"
+                  ><span class="spec-icon">🛁</span> 2 salles de bain</span
+                >
+                <span class="spec"
+                  ><span class="spec-icon">📐</span> 148 m²</span
+                >
+                <span class="spec"
+                  ><span class="spec-icon">🏢</span> 3ᵉ étage</span
+                >
+              </div>
+              <div class="prop-footer">
+                <span class="prop-ref">Réf. BA-2024-0147</span>
+                <a href="#" class="prop-cta" onclick="event.stopPropagation()"
+                  >Voir le bien →</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 2 -->
+          <div class="prop-card reveal d1" onclick="openPropModal(this)">
+            <div class="prop-img-wrap">
+              <img
+                class="prop-img"
+                src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=700&q=80"
+                alt="Maison"
+              />
+              <span class="prop-type-badge badge-exclusif">Exclusivité</span>
+              <button class="prop-fav" onclick="toggleFav(event, this)">
+                ♡
+              </button>
+              <div class="prop-gallery-dots">
+                <div class="gdot active"></div>
+                <div class="gdot"></div>
+              </div>
+            </div>
+            <div class="prop-body">
+              <div>
+                <div class="prop-price">890 000 €</div>
+                <div class="prop-title">
+                  Maison avec jardin et garage double
+                </div>
+                <div class="prop-addr">
+                  <span class="prop-addr-icon">📍</span> Rueil-Malmaison —
+                  Centre-ville
+                </div>
+              </div>
+              <div class="prop-specs">
+                <span class="spec"
+                  ><span class="spec-icon">🛏</span> 5 chambres</span
+                >
+                <span class="spec"
+                  ><span class="spec-icon">🛁</span> 3 SDB</span
+                >
+                <span class="spec"
+                  ><span class="spec-icon">📐</span> 196 m²</span
+                >
+                <span class="spec"
+                  ><span class="spec-icon">🌿</span> Jardin 280m²</span
+                >
+              </div>
+              <div class="prop-footer">
+                <span class="prop-ref">Réf. BA-2024-0211</span>
+                <a href="#" class="prop-cta" onclick="event.stopPropagation()"
+                  >Voir le bien →</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 3 -->
+          <div class="prop-card reveal d2" onclick="openPropModal(this)">
+            <div class="prop-img-wrap">
+              <img
+                class="prop-img"
+                src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=700&q=80"
+                alt="Loft"
+              />
+              <span class="prop-type-badge badge-location">Location</span>
+              <button class="prop-fav" onclick="toggleFav(event, this)">
+                ♡
+              </button>
+              <div class="prop-gallery-dots">
+                <div class="gdot active"></div>
+                <div class="gdot"></div>
+                <div class="gdot"></div>
+                <div class="gdot"></div>
+              </div>
+            </div>
+            <div class="prop-body">
+              <div>
+                <div class="prop-price">
+                  2 800 € <span class="prop-price-sub">/mois</span>
+                </div>
+                <div class="prop-title">Loft industriel entièrement rénové</div>
+                <div class="prop-addr">
+                  <span class="prop-addr-icon">📍</span> Paris 11ᵉ — Bastille /
+                  Oberkampf
+                </div>
+              </div>
+              <div class="prop-specs">
+                <span class="spec"
+                  ><span class="spec-icon">🛏</span> 2 chambres</span
+                >
+                <span class="spec"
+                  ><span class="spec-icon">🛁</span> 1 SDB</span
+                >
+                <span class="spec"
+                  ><span class="spec-icon">📐</span> 92 m²</span
+                >
+                <span class="spec"><span class="spec-icon">🏗️</span> RDC</span>
+              </div>
+              <div class="prop-footer">
+                <span class="prop-ref">Réf. BA-2024-0305</span>
+                <a href="#" class="prop-cta" onclick="event.stopPropagation()"
+                  >Voir le bien →</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 4 -->
+          <div class="prop-card reveal" onclick="openPropModal(this)">
+            <div class="prop-img-wrap">
+              <img
+                class="prop-img"
+                src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=700&q=80"
+                alt="Villa"
+              />
+              <span class="prop-type-badge badge-vente">Vente</span>
+              <button class="prop-fav liked" onclick="toggleFav(event, this)">
+                ♥
+              </button>
+              <div class="prop-gallery-dots">
+                <div class="gdot active"></div>
+                <div class="gdot"></div>
+                <div class="gdot"></div>
+              </div>
+            </div>
+            <div class="prop-body">
+              <div>
+                <div class="prop-price">2 650 000 €</div>
+                <div class="prop-title">
+                  Villa contemporaine avec piscine chauffée
+                </div>
+                <div class="prop-addr">
+                  <span class="prop-addr-icon">📍</span> Saint-Cloud — Domaine
+                  des Côtes
+                </div>
+              </div>
+              <div class="prop-specs">
+                <span class="spec"
+                  ><span class="spec-icon">🛏</span> 6 chambres</span
+                >
+                <span class="spec"
+                  ><span class="spec-icon">🛁</span> 4 SDB</span
+                >
+                <span class="spec"
+                  ><span class="spec-icon">📐</span> 380 m²</span
+                >
+                <span class="spec"
+                  ><span class="spec-icon">🏊</span> Piscine</span
+                >
+              </div>
+              <div class="prop-footer">
+                <span class="prop-ref">Réf. BA-2024-0089</span>
+                <a href="#" class="prop-cta" onclick="event.stopPropagation()"
+                  >Voir le bien →</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 5 -->
+          <div class="prop-card reveal d1" onclick="openPropModal(this)">
+            <div class="prop-img-wrap">
+              <img
+                class="prop-img"
+                src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=700&q=80"
+                alt="Cuisine"
+              />
+              <span class="prop-type-badge badge-location">Location</span>
+              <button class="prop-fav" onclick="toggleFav(event, this)">
+                ♡
+              </button>
+              <div class="prop-gallery-dots">
+                <div class="gdot active"></div>
+                <div class="gdot"></div>
+              </div>
+            </div>
+            <div class="prop-body">
+              <div>
+                <div class="prop-price">
+                  1 650 € <span class="prop-price-sub">/mois</span>
+                </div>
+                <div class="prop-title">Studio lumineux avec vue dégagée</div>
+                <div class="prop-addr">
+                  <span class="prop-addr-icon">📍</span> Boulogne-Billancourt —
+                  Point du Jour
+                </div>
+              </div>
+              <div class="prop-specs">
+                <span class="spec"
+                  ><span class="spec-icon">🛏</span> 1 chambre</span
+                >
+                <span class="spec"
+                  ><span class="spec-icon">🛁</span> 1 SDB</span
+                >
+                <span class="spec"
+                  ><span class="spec-icon">📐</span> 38 m²</span
+                >
+                <span class="spec"
+                  ><span class="spec-icon">🏢</span> 5ᵉ étage</span
+                >
+              </div>
+              <div class="prop-footer">
+                <span class="prop-ref">Réf. BA-2024-0418</span>
+                <a href="#" class="prop-cta" onclick="event.stopPropagation()"
+                  >Voir le bien →</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 6 -->
+          <div class="prop-card reveal d2" onclick="openPropModal(this)">
+            <div class="prop-img-wrap">
+              <img
+                class="prop-img"
+                src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=700&q=80"
+                alt="Chambre"
+              />
+              <span class="prop-type-badge badge-vente">Vente</span>
+              <button class="prop-fav" onclick="toggleFav(event, this)">
+                ♡
+              </button>
+              <div class="prop-gallery-dots">
+                <div class="gdot active"></div>
+                <div class="gdot"></div>
+                <div class="gdot"></div>
+              </div>
+            </div>
+            <div class="prop-body">
+              <div>
+                <div class="prop-price">545 000 €</div>
+                <div class="prop-title">Appartement 3 pièces refait à neuf</div>
+                <div class="prop-addr">
+                  <span class="prop-addr-icon">📍</span> Levallois-Perret —
+                  Anatole France
+                </div>
+              </div>
+              <div class="prop-specs">
+                <span class="spec"
+                  ><span class="spec-icon">🛏</span> 2 chambres</span
+                >
+                <span class="spec"
+                  ><span class="spec-icon">🛁</span> 1 SDB</span
+                >
+                <span class="spec"
+                  ><span class="spec-icon">📐</span> 71 m²</span
+                >
+                <span class="spec"
+                  ><span class="spec-icon">🅿️</span> Parking</span
+                >
+              </div>
+              <div class="prop-footer">
+                <span class="prop-ref">Réf. BA-2024-0532</span>
+                <a href="#" class="prop-cta" onclick="event.stopPropagation()"
+                  >Voir le bien →</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- /props-grid -->
+
+        <div class="pagination reveal">
+          <button class="pag-btn">‹</button>
+          <button class="pag-btn active">1</button>
+          <button
+            class="pag-btn"
+            onclick="
+              this.closest('.pagination')
+                .querySelectorAll('.pag-btn')
+                .forEach((b) => b.classList.remove('active'));
+              this.classList.add('active');
+            "
+          >
+            2
+          </button>
+          <button
+            class="pag-btn"
+            onclick="
+              this.closest('.pagination')
+                .querySelectorAll('.pag-btn')
+                .forEach((b) => b.classList.remove('active'));
+              this.classList.add('active');
+            "
+          >
+            3
+          </button>
+          <button class="pag-btn">…</button>
+          <button class="pag-btn">8</button>
+          <button class="pag-btn">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── MAP SECTION ── -->
+    <section id="map-section">
+      <div class="wrap">
+        <div class="s-head reveal">
+          <div>
+            <div class="s-label">Géolocalisation</div>
+            <h2 class="s-title">Explorer <em>par secteur</em></h2>
+          </div>
+          <a href="#" class="link-arrow">Voir la carte complète →</a>
+        </div>
+        <div class="map-split reveal">
+          <div class="map-container">
+            <div class="map-placeholder">
+              <!-- Fake map blocks -->
+              <div
+                class="map-block"
+                style="
+                  top: 12%;
+                  left: 8%;
+                  width: 18%;
+                  height: 14%;
+                  opacity: 0.8;
+                "
+              ></div>
+              <div
+                class="map-block"
+                style="
+                  top: 30%;
+                  left: 5%;
+                  width: 22%;
+                  height: 20%;
+                  opacity: 0.6;
+                "
+              ></div>
+              <div
+                class="map-block"
+                style="
+                  top: 55%;
+                  left: 12%;
+                  width: 16%;
+                  height: 18%;
+                  opacity: 0.7;
+                "
+              ></div>
+              <div
+                class="map-block"
+                style="
+                  top: 10%;
+                  left: 35%;
+                  width: 24%;
+                  height: 12%;
+                  opacity: 0.5;
+                "
+              ></div>
+              <div
+                class="map-block"
+                style="
+                  top: 28%;
+                  left: 38%;
+                  width: 18%;
+                  height: 22%;
+                  opacity: 0.6;
+                "
+              ></div>
+              <div
+                class="map-block"
+                style="
+                  top: 60%;
+                  left: 32%;
+                  width: 20%;
+                  height: 16%;
+                  opacity: 0.7;
+                "
+              ></div>
+              <div
+                class="map-block"
+                style="
+                  top: 8%;
+                  left: 68%;
+                  width: 22%;
+                  height: 15%;
+                  opacity: 0.5;
+                "
+              ></div>
+              <div
+                class="map-block"
+                style="
+                  top: 28%;
+                  left: 65%;
+                  width: 26%;
+                  height: 22%;
+                  opacity: 0.6;
+                "
+              ></div>
+              <div
+                class="map-block"
+                style="
+                  top: 55%;
+                  left: 60%;
+                  width: 20%;
+                  height: 20%;
+                  opacity: 0.55;
+                "
+              ></div>
+              <div
+                class="map-block"
+                style="
+                  top: 78%;
+                  left: 50%;
+                  width: 28%;
+                  height: 16%;
+                  opacity: 0.6;
+                "
+              ></div>
+              <div
+                class="map-block"
+                style="
+                  top: 75%;
+                  left: 10%;
+                  width: 30%;
+                  height: 14%;
+                  opacity: 0.5;
+                "
+              ></div>
+
+              <!-- Price badges -->
+              <div
+                class="map-badge"
+                style="top: 22%; left: 10%"
+                onclick="highlightCard(0)"
+              >
+                1 240 000 €
+              </div>
+              <div
+                class="map-badge active"
+                style="top: 38%; left: 42%"
+                onclick="highlightCard(1)"
+              >
+                890 000 €
+              </div>
+              <div
+                class="map-badge"
+                style="top: 18%; left: 62%"
+                onclick="highlightCard(2)"
+              >
+                2 800 €/m
+              </div>
+              <div
+                class="map-badge"
+                style="top: 60%; left: 68%"
+                onclick="highlightCard(3)"
+              >
+                2 650 000 €
+              </div>
+              <div
+                class="map-badge"
+                style="top: 70%; left: 25%"
+                onclick="highlightCard(4)"
+              >
+                1 650 €/m
+              </div>
+              <div
+                class="map-badge"
+                style="top: 50%; left: 15%"
+                onclick="highlightCard(5)"
+              >
+                545 000 €
+              </div>
+
+              <div class="map-controls">
+                <button class="map-ctrl">+</button>
+                <button class="map-ctrl">−</button>
+                <button class="map-ctrl">⤢</button>
+              </div>
+              <div class="map-info-box">
+                <div class="map-dot"></div>
+                6 biens affichés dans ce secteur
+              </div>
+            </div>
+          </div>
+
+          <div class="map-list" id="mapList">
+            <div class="map-list-card active" onclick="highlightCard(0)">
+              <div
+                class="mlc-img"
+                style="
+                  background-image: url(&quot;https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=300&q=80&quot;);
+                "
+              ></div>
+              <div class="mlc-body">
+                <div class="mlc-price">1 240 000 €</div>
+                <div class="mlc-title">Appartement haussmannien</div>
+                <div class="mlc-addr"><span>📍</span> Neuilly-sur-Seine</div>
+                <div class="mlc-specs">
+                  <span class="mlc-spec">🛏 4ch</span>
+                  <span class="mlc-spec">📐 148m²</span>
+                  <span class="mlc-spec">🏢 3ᵉ ét.</span>
+                </div>
+              </div>
+            </div>
+            <div class="map-list-card" onclick="highlightCard(1)">
+              <div
+                class="mlc-img"
+                style="
+                  background-image: url(&quot;https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=300&q=80&quot;);
+                "
+              ></div>
+              <div class="mlc-body">
+                <div class="mlc-price">890 000 €</div>
+                <div class="mlc-title">Maison avec jardin et garage</div>
+                <div class="mlc-addr"><span>📍</span> Rueil-Malmaison</div>
+                <div class="mlc-specs">
+                  <span class="mlc-spec">🛏 5ch</span>
+                  <span class="mlc-spec">📐 196m²</span>
+                  <span class="mlc-spec">🌿 Jardin</span>
+                </div>
+              </div>
+            </div>
+            <div class="map-list-card" onclick="highlightCard(2)">
+              <div
+                class="mlc-img"
+                style="
+                  background-image: url(&quot;https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=300&q=80&quot;);
+                "
+              ></div>
+              <div class="mlc-body">
+                <div class="mlc-price">2 800 €/mois</div>
+                <div class="mlc-title">Loft industriel rénové</div>
+                <div class="mlc-addr"><span>📍</span> Paris 11ᵉ</div>
+                <div class="mlc-specs">
+                  <span class="mlc-spec">🛏 2ch</span>
+                  <span class="mlc-spec">📐 92m²</span>
+                  <span class="mlc-spec">🔑 Dispo</span>
+                </div>
+              </div>
+            </div>
+            <div class="map-list-card" onclick="highlightCard(3)">
+              <div
+                class="mlc-img"
+                style="
+                  background-image: url(&quot;https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=300&q=80&quot;);
+                "
+              ></div>
+              <div class="mlc-body">
+                <div class="mlc-price">2 650 000 €</div>
+                <div class="mlc-title">Villa contemporaine + piscine</div>
+                <div class="mlc-addr"><span>📍</span> Saint-Cloud</div>
+                <div class="mlc-specs">
+                  <span class="mlc-spec">🛏 6ch</span>
+                  <span class="mlc-spec">📐 380m²</span>
+                  <span class="mlc-spec">🏊 Piscine</span>
+                </div>
+              </div>
+            </div>
+            <div class="map-list-card" onclick="highlightCard(4)">
+              <div
+                class="mlc-img"
+                style="
+                  background-image: url(&quot;https://images.unsplash.com/photo-1484154218962-a197022b5858?w=300&q=80&quot;);
+                "
+              ></div>
+              <div class="mlc-body">
+                <div class="mlc-price">1 650 €/mois</div>
+                <div class="mlc-title">Studio lumineux vue dégagée</div>
+                <div class="mlc-addr"><span>📍</span> Boulogne-Billancourt</div>
+                <div class="mlc-specs">
+                  <span class="mlc-spec">🛏 1ch</span>
+                  <span class="mlc-spec">📐 38m²</span>
+                  <span class="mlc-spec">🏢 5ᵉ ét.</span>
+                </div>
+              </div>
+            </div>
+            <div class="map-list-card" onclick="highlightCard(5)">
+              <div
+                class="mlc-img"
+                style="
+                  background-image: url(&quot;https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=300&q=80&quot;);
+                "
+              ></div>
+              <div class="mlc-body">
+                <div class="mlc-price">545 000 €</div>
+                <div class="mlc-title">Appartement 3 pièces neuf</div>
+                <div class="mlc-addr"><span>📍</span> Levallois-Perret</div>
+                <div class="mlc-specs">
+                  <span class="mlc-spec">🛏 2ch</span>
+                  <span class="mlc-spec">📐 71m²</span>
+                  <span class="mlc-spec">🅿️ Parking</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── EXPERTISE ── -->
+    <section id="expertise">
+      <div class="wrap">
+        <div class="expertise-grid">
+          <div class="expertise-visual reveal">
+            <div class="exp-main-img">
+              <img
+                src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80"
+                alt="Agence"
+              />
+            </div>
+            <div class="exp-inset-img">
+              <img
+                src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=600&q=80"
+                alt="Équipe"
+              />
+            </div>
+            <div class="exp-cert">
+              <div class="exp-cert-num">★★★</div>
+              <div class="exp-cert-txt">Fnaim<br />Certifiée</div>
+            </div>
+          </div>
+          <div class="expertise-text reveal d2">
+            <div class="s-label">L'agence</div>
+            <h2 class="s-title">
+              30 ans d'<em>expertise</em><br />à votre service
+            </h2>
+            <p>
+              Fondée en 1994 par Pierre-Henri Bernier, notre agence s'est
+              imposée comme la référence de l'immobilier haut de gamme dans les
+              Hauts-de-Seine et Paris Ouest.
+            </p>
+            <p>
+              Une équipe de 12 experts négociateurs, formés et certifiés, vous
+              accompagnent à chaque étape de votre projet avec rigueur,
+              transparence et passion.
+            </p>
+            <div class="exp-items">
+              <div class="exp-item">
+                <div class="exp-num">01</div>
+                <div>
+                  <div class="exp-item-title">
+                    Estimation précise & gratuite
+                  </div>
+                  <div class="exp-item-desc">
+                    Analyse fine du marché local, comparatifs récents, rapport
+                    détaillé remis sous 48h.
+                  </div>
+                </div>
+              </div>
+              <div class="exp-item">
+                <div class="exp-num">02</div>
+                <div>
+                  <div class="exp-item-title">
+                    Mandat exclusif & home staging
+                  </div>
+                  <div class="exp-item-desc">
+                    Mise en valeur professionnelle, photos HD, visite virtuelle
+                    3D pour maximiser votre prix de vente.
+                  </div>
+                </div>
+              </div>
+              <div class="exp-item">
+                <div class="exp-num">03</div>
+                <div>
+                  <div class="exp-item-title">
+                    Accompagnement juridique complet
+                  </div>
+                  <div class="exp-item-desc">
+                    De la promesse à la signature chez le notaire, nous
+                    sécurisons chaque étape de votre transaction.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── AGENTS ── -->
+    <section id="agents">
+      <div class="wrap">
+        <div class="s-head agents-head reveal">
+          <div>
+            <div class="s-label">Notre équipe</div>
+            <h2 class="s-title">Des <em>experts</em><br />à votre écoute</h2>
+          </div>
+          <a href="#" class="link-arrow">Toute l'équipe →</a>
+        </div>
+        <div class="agents-grid reveal">
+          <div class="agent-card">
+            <img
+              class="agent-img"
+              src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&q=80"
+              alt="Pierre"
+            />
+            <div class="agent-overlay"></div>
+            <div class="agent-body">
+              <div class="agent-name">Pierre-Henri Bernier</div>
+              <div class="agent-role">Fondateur & Directeur</div>
+              <div class="agent-stats">
+                <div class="astat">
+                  <div class="astat-n">30</div>
+                  <div class="astat-l">Ans exp.</div>
+                </div>
+                <div class="astat">
+                  <div class="astat-n">400+</div>
+                  <div class="astat-l">Ventes</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="agent-card">
+            <img
+              class="agent-img"
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&q=80"
+              alt="Sophie"
+            />
+            <div class="agent-overlay"></div>
+            <div class="agent-body">
+              <div class="agent-name">Sophie Vaillant</div>
+              <div class="agent-role">Négociatrice Senior</div>
+              <div class="agent-stats">
+                <div class="astat">
+                  <div class="astat-n">12</div>
+                  <div class="astat-l">Ans exp.</div>
+                </div>
+                <div class="astat">
+                  <div class="astat-n">210+</div>
+                  <div class="astat-l">Ventes</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="agent-card">
+            <img
+              class="agent-img"
+              src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=500&q=80"
+              alt="Marc"
+            />
+            <div class="agent-overlay"></div>
+            <div class="agent-body">
+              <div class="agent-name">Marc Fontaine</div>
+              <div class="agent-role">Expert Transactions</div>
+              <div class="agent-stats">
+                <div class="astat">
+                  <div class="astat-n">8</div>
+                  <div class="astat-l">Ans exp.</div>
+                </div>
+                <div class="astat">
+                  <div class="astat-n">150+</div>
+                  <div class="astat-l">Ventes</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="agent-card">
+            <img
+              class="agent-img"
+              src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=500&q=80"
+              alt="Léa"
+            />
+            <div class="agent-overlay"></div>
+            <div class="agent-body">
+              <div class="agent-name">Léa Duchamp</div>
+              <div class="agent-role">Spécialiste Location</div>
+              <div class="agent-stats">
+                <div class="astat">
+                  <div class="astat-n">6</div>
+                  <div class="astat-l">Ans exp.</div>
+                </div>
+                <div class="astat">
+                  <div class="astat-n">320+</div>
+                  <div class="astat-l">Biens loués</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ESTIMATEUR ── -->
+    <div id="estimateur">
+      <div class="wrap">
+        <div class="estimateur-inner">
+          <div class="est-text">
+            <h2>Combien vaut<br /><em>votre bien</em> aujourd'hui ?</h2>
+            <p>
+              Estimation gratuite et sans engagement en moins de 48h par l'un de
+              nos experts.
+            </p>
+          </div>
+          <a href="#contact" class="est-cta">
+            <span>📊</span> Obtenir mon estimation gratuite
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TESTIMONIALS ── -->
+    <section id="testimonials">
+      <div class="wrap">
+        <div class="s-head reveal">
+          <div>
+            <div class="s-label">Ils nous ont fait confiance</div>
+            <h2 class="s-title">Avis de nos <em>clients</em></h2>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.8rem">
+            <span style="font-size: 0.75rem; color: var(--stone)"
+              >Note globale :</span
+            >
+            <span style="color: var(--amber); font-size: 0.9rem">★★★★★</span>
+            <span
+              style="
+                font-family: &quot;Fraunces&quot;, serif;
+                font-size: 1.2rem;
+                color: var(--ink);
+              "
+              >4.9</span
+            >
+            <span style="font-size: 0.7rem; color: var(--stone-2)"
+              >/ 5 · 312 avis</span
+            >
+          </div>
+        </div>
+        <div class="test-grid reveal">
+          <div class="test-card">
+            <div class="test-stars">★★★★★</div>
+            <p class="test-quote">
+              Accompagnement exceptionnel de A à Z pour la vente de notre
+              appartement. Sophie a été d'une disponibilité remarquable et le
+              bien s'est vendu en 3 semaines au prix demandé.
+            </p>
+            <div class="test-author">
+              <img
+                class="test-avatar"
+                src="https://i.pravatar.cc/100?img=11"
+                alt=""
+              />
+              <div>
+                <div class="test-name">Nathalie & Olivier R.</div>
+                <div class="test-op">Vente · Neuilly-sur-Seine</div>
+              </div>
+            </div>
+          </div>
+          <div class="test-card">
+            <div class="test-stars">★★★★★</div>
+            <p class="test-quote">
+              Nous cherchions depuis 8 mois sans résultat. En 3 visites avec
+              Marc, nous avons trouvé la maison de nos rêves. Écoute, réactivité
+              et expertise : une agence hors du commun.
+            </p>
+            <div class="test-author">
+              <img
+                class="test-avatar"
+                src="https://i.pravatar.cc/100?img=32"
+                alt=""
+              />
+              <div>
+                <div class="test-name">Famille Aumont</div>
+                <div class="test-op">Achat · Rueil-Malmaison</div>
+              </div>
+            </div>
+          </div>
+          <div class="test-card">
+            <div class="test-stars">★★★★★</div>
+            <p class="test-quote">
+              Estimation précise, dossier de vente irréprochable et négociation
+              menée avec brio. Je recommande Bernier & Associés à tous mes
+              proches sans la moindre hésitation.
+            </p>
+            <div class="test-author">
+              <img
+                class="test-avatar"
+                src="https://i.pravatar.cc/100?img=48"
+                alt=""
+              />
+              <div>
+                <div class="test-name">Laurent M.</div>
+                <div class="test-op">Vente · Boulogne-Billancourt</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CONTACT ── -->
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-split">
+          <div class="contact-info reveal">
+            <div class="s-label">Nous contacter</div>
+            <h2 class="s-title">Parlons de<br />votre <em>projet</em></h2>
+            <p class="contact-intro">
+              Notre équipe est disponible 6 jours sur 7 pour répondre à toutes
+              vos questions et vous accompagner dans votre projet immobilier.
+            </p>
+            <div class="contact-blocks">
+              <div class="cblock">
+                <div class="cblock-icon">📍</div>
+                <div>
+                  <div class="cblock-label">Notre agence</div>
+                  <div class="cblock-val">
+                    14 Avenue Charles de Gaulle, 92200 Neuilly-sur-Seine
+                  </div>
+                </div>
+              </div>
+              <div class="cblock">
+                <div class="cblock-icon">📞</div>
+                <div>
+                  <div class="cblock-label">Téléphone</div>
+                  <div class="cblock-val">01 42 00 12 34</div>
+                </div>
+              </div>
+              <div class="cblock">
+                <div class="cblock-icon">✉️</div>
+                <div>
+                  <div class="cblock-label">Email</div>
+                  <div class="cblock-val">contact@bernier-associes.fr</div>
+                </div>
+              </div>
+              <div class="cblock">
+                <div class="cblock-icon">🕐</div>
+                <div>
+                  <div class="cblock-label">Horaires</div>
+                  <div class="cblock-val">Lun–Ven 9h–19h · Sam 10h–17h</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-wrap reveal d2">
+            <h3>Demande rapide</h3>
+            <p>Réponse garantie sous 24h par l'un de nos conseillers dédiés.</p>
+            <form class="cform-grid" onsubmit="submitContact(event)">
+              <div class="cform-group">
+                <label>Prénom</label>
+                <input type="text" placeholder="Jean" />
+              </div>
+              <div class="cform-group">
+                <label>Nom</label>
+                <input type="text" placeholder="Dupont" />
+              </div>
+              <div class="cform-group">
+                <label>Email</label>
+                <input type="email" placeholder="jean@exemple.fr" />
+              </div>
+              <div class="cform-group">
+                <label>Téléphone</label>
+                <input type="tel" placeholder="06 xx xx xx xx" />
+              </div>
+              <div class="cform-group cform-full">
+                <label>Mon projet</label>
+                <div class="cform-radios">
+                  <input
+                    type="radio"
+                    name="projet"
+                    id="p1"
+                    class="cform-radio"
+                    checked
+                  />
+                  <label for="p1">Acheter</label>
+                  <input
+                    type="radio"
+                    name="projet"
+                    id="p2"
+                    class="cform-radio"
+                  />
+                  <label for="p2">Vendre</label>
+                  <input
+                    type="radio"
+                    name="projet"
+                    id="p3"
+                    class="cform-radio"
+                  />
+                  <label for="p3">Louer</label>
+                  <input
+                    type="radio"
+                    name="projet"
+                    id="p4"
+                    class="cform-radio"
+                  />
+                  <label for="p4">Estimer</label>
+                  <input
+                    type="radio"
+                    name="projet"
+                    id="p5"
+                    class="cform-radio"
+                  />
+                  <label for="p5">Investir</label>
+                </div>
+              </div>
+              <div class="cform-group cform-full">
+                <label>Message</label>
+                <textarea
+                  placeholder="Décrivez votre projet, vos critères, vos disponibilités…"
+                ></textarea>
+              </div>
+              <div class="cform-full">
+                <button type="submit" class="cform-submit">
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                  >
+                    <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                  </svg>
+                  Envoyer ma demande
+                </button>
+                <p class="cform-note">
+                  🔒 Vos données sont protégées — aucun démarchage commercial
+                  sans votre accord.
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-logo-wrap">
+            <span class="logo-f">Bernier &amp; Associés<sup>immo</sup></span>
+            <p>
+              Votre partenaire immobilier de confiance dans les Hauts-de-Seine
+              et Paris Ouest depuis 1994. Expertise, transparence et excellence
+              au service de votre patrimoine.
+            </p>
+            <div class="footer-certifs">
+              <span class="certif-badge">FNAIM</span>
+              <span class="certif-badge">Loi Hoguet</span>
+              <span class="certif-badge">CCI Paris</span>
+              <span class="certif-badge">RCP Garantie</span>
+            </div>
+            <div class="footer-socials">
+              <a href="#">f</a><a href="#">in</a><a href="#">ig</a
+              ><a href="#">yt</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Acheter</h4>
+            <ul>
+              <li><a href="#">Appartements</a></li>
+              <li><a href="#">Maisons & Villas</a></li>
+              <li><a href="#">Lofts & Ateliers</a></li>
+              <li><a href="#">Terrains</a></li>
+              <li><a href="#">Investissement</a></li>
+              <li><a href="#">Nouvelles annonces</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="#">Estimation gratuite</a></li>
+              <li><a href="#">Vendre mon bien</a></li>
+              <li><a href="#">Location & Gestion</a></li>
+              <li><a href="#">Home staging</a></li>
+              <li><a href="#">Visite virtuelle</a></li>
+              <li><a href="#">Conseil patrimonial</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>L'agence</h4>
+            <ul>
+              <li><a href="#">Notre histoire</a></li>
+              <li><a href="#">L'équipe</a></li>
+              <li><a href="#">Actualités</a></li>
+              <li><a href="#">Témoignages</a></li>
+              <li><a href="#">Rejoignez-nous</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span
+            >© 2025 Bernier & Associés — Tous droits réservés · Carte
+            professionnelle N° CPI 92012018000041234</span
+          >
+          <span>Mentions légales · CGV · Politique de confidentialité</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
